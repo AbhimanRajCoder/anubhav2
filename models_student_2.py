@@ -1,17 +1,18 @@
 import json
-import os
+from pathlib import Path
 
-FILE_NAME = "study_sessions.json"
 
-def loadSession():
-    if not os.path.exists(FILE_NAME):
+def read_sessions(path: Path):
+    if not path.exists():
         return []
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
-    with open(FILE_NAME, "r") as file:
-        return json.load(file)
-def clearAllSession():
-    saveSession([])
 
-def saveSession(data):
-    with open(FILE_NAME, "w") as file:
-        json.dump(data, file, indent=4)
+def write_sessions(path: Path, data):
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+
+
+def reset_sessions(path: Path):
+    write_sessions(path, [])
